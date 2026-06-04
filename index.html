@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - Futuro Sustentável, Agricultura Familiar e MST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Modal Padrão (Ler Mais) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 class="modal-title" id="modalTitle">Título</h3>
+            <p class="modal-text" id="modalText">Texto</p>
+        </div>
+    </div>
+
+    <!-- Modal de Apoio -->
+    <div class="modal-overlay" id="supportModalOverlay">
+        <div class="modal-box" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeSupportModal()">×</button>
+            <div id="supportModalContent">
+                <h3 class="modal-title" style="font-size: 32px; text-align: center; margin-bottom: 10px;">Como Apoiar? ✊🌱</h3>
+                <p class="modal-text" style="text-align: center; margin-bottom: 20px;">A solidariedade é a arma mais forte na luta pela terra. Veja como você pode ajudar:</p>
+                
+                <ul class="support-list">
+                    <li>
+                        <span class="support-icon">🛒</span>
+                        <div>
+                            <span class="support-title">Consuma Local</span>
+                            <span class="support-desc">Compre direto de feiras e produtores familiares.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="support-icon">📢</span>
+                        <div>
+                            <span class="support-title">Divulgue a Luta</span>
+                            <span class="support-desc">Compartilhe as histórias e pautas do movimento.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="support-icon">📚</span>
+                        <div>
+                            <span class="support-title">Estude e Se Envolva</span>
+                            <span class="support-desc">A educação é a base da transformação social.</span>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="btn-primary btn-full-width" onclick="thankYouSupport()">Declaro Meu Apoio 🖤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante de Apoio (FAB) -->
+    <button class="fab-support" onclick="openSupportModal()">✊ Apoiar a Causa</button>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo"><span class="logo-icon"></span> Agrinho<span>2026</span></a>
+        <ul class="nav-links">
+            <li><a href="#stats">Dados</a></li>
+            <li><a href="#agricultura">Agricultura</a></li>
+            <li><a href="#mst">MST</a></li>
+        </ul>
+        <button class="mobile-btn">☰</button>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-text">
+            <span class="hero-tag">🌱 Concurso Agrinho 2026 - Paraná</span>
+            <h1 class="hero-title" id="typingTarget"></h1>
+            <p class="hero-sub">Uma reflexão profunda sobre a agricultura familiar, a reforma agrária e a luta histórica do Movimento dos Trabalhadores Rurais Sem Terra.</p>
+            <a href="#stats" class="btn-primary">Explorar o Campo →</a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-deco"></div>
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Campo" class="hero-img-1">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=400&q=80" alt="Agricultor" class="hero-img-2">
+        </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>Futuro Sustentável</span> <span class="highlight">•</span>
+            <span>Agricultura Familiar</span> <span class="highlight">•</span>
+            <span>Reforma Agrária</span> <span class="highlight">•</span>
+            <span>Soberania Alimentar</span> <span class="highlight">•</span>
+            <span>Agroecologia</span> <span class="highlight">•</span>
+            <span>Futuro Sustentável</span> <span class="highlight">•</span>
+            <span>Agricultura Familiar</span> <span class="highlight">•</span>
+            <span>Reforma Agrária</span> <span class="highlight">•</span>
+            <span>Soberania Alimentar</span> <span class="highlight">•</span>
+            <span>Agroecologia</span> <span class="highlight">•</span>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats-section" id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="70">0</div>
+                <div class="stat-desc">% Dos alimentos na mesa</div>
+            </div>
+            <div class="stat-card reveal d-1">
+                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-desc">x Mais empregos por hectare</div>
+            </div>
+            <div class="stat-card reveal d-2">
+                <div class="stat-number" data-target="1984">0</div>
+                <div class="stat-desc">Ano de fundação do MST</div>
+            </div>
+            <div class="stat-card reveal d-3">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-desc">% De compromisso com a terra</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agricultura & Acordeão -->
+    <section class="agri-section" id="agricultura">
+        <div class="agri-container">
+            <div class="agri-image reveal">
+                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80" alt="Plantação">
+            </div>
+            <div class="agri-content">
+                <span class="section-label">Agricultura Familiar</span>
+                <h2 class="section-title reveal">Quem alimenta o Brasil?</h2>
+                
+                <div class="accordion-item reveal d-1">
+                    <button class="accordion-header">Soberania Alimentar <span class="accordion-icon">+</span></button>
+                    <div class="accordion-body"><div class="accordion-body-inner">O direito dos povos de definir suas próprias políticas e estratégias de produção, distribuição e consumo de alimentos, garantindo saúde e cultura.</div></div>
+                </div>
+                <div class="accordion-item reveal d-2">
+                    <button class="accordion-header">Agroecologia <span class="accordion-icon">+</span></button>
+                    <div class="accordion-body"><div class="accordion-body-inner">Produção sem veneno, respeito aos ciclos naturais e saúde para o consumidor e o solo. A agroecologia é a resistência contra o agronegócio.</div></div>
+                </div>
+                <div class="accordion-item reveal d-3">
+                    <button class="accordion-header">Educação do Campo <span class="accordion-icon">+</span></button>
+                    <div class="accordion-body"><div class="accordion-body-inner">Uma educação pensada para a realidade rural, mantendo o jovem no campo com dignidade, tecnologia e conhecimento.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MST -->
+    <section class="mst-section" id="mst">
+        <div class="mst-container">
+            <span class="section-label" style="text-align: center; display: block;">Resistência Histórica</span>
+            <h2 class="section-title reveal" style="text-align: center; margin-bottom: 60px;">O Movimento dos Trabalhadores Rurais Sem Terra</h2>
+            
+            <div class="timeline-line">
+                <svg height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <path class="timeline-path" id="timelinePath" d="M1 0 L1 100%" />
+                </svg>
+            </div>
+
+            <div class="mst-item reveal">
+                <div class="mst-dot">84</div>
+                <div class="mst-content">
+                    <div class="mst-year">1984</div>
+                    <h3 class="mst-title">Fundação do MST</h3>
+                    <p class="mst-text">Nasce no Paraná um dos maiores movimentos sociais do mundo.</p>
+                    <button class="btn-modal" onclick="openModal('Fundação do MST', 'Nasce no Paraná um dos maiores movimentos sociais do mundo, organizando trabalhadores sem terra em acampamentos e assentamentos pela reforma agrária. O contexto era de forte concentração de terra e exclusão social no campo brasileiro.')">Ler Mais</button>
+                </div>
+            </div>
+
+            <div class="mst-item reveal d-1">
+                <div class="mst-dot">96</div>
+                <div class="mst-content">
+                    <div class="mst-year">1996</div>
+                    <h3 class="mst-title">Eldorado dos Carajás</h3>
+                    <p class="mst-text">Marcos trágico da violência no campo no Pará.</p>
+                    <button class="btn-modal" onclick="openModal('Eldorado dos Carajás', 'Em abril de 1996, 19 trabalhadores rurais sem terra foram assassinados pela Polícia Militar no município de Eldorado dos Carajás, no sul do Pará. O crime chocou o mundo e evidenciou a brutalidade do conflito agrário no Brasil.')">Ler Mais</button>
+                </div>
+            </div>
+
+            <div class="mst-item reveal d-2">
+                <div class="mst-dot">Hoje</div>
+                <div class="mst-content">
+                    <div class="mst-year">Atualmente</div>
+                    <h3 class="mst-title">Soberania e Agroecologia</h3>
+                    <p class="mst-text">Resistência contra o latifúndio e produção de alimentos saudáveis.</p>
+                    <button class="btn-modal" onclick="openModal('O MST Hoje', 'Hoje, o MST é sinônimo de produção de alimentos saudáveis, cooperativismo, educação e resistência contra o latifúndio e o agronegócio destrutivo. São milhões de famílias assentadas produzindo comida de verdade para o Brasil.')">Ler Mais</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Agrinho<span>2026</span></div>
+            <p style="font-size: 13px; margin-top: 10px;">Projeto educacional para o Concurso Agrinho 2026 - Paraná. Futuro Sustentável, Agricultura Familiar e MST.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>s
